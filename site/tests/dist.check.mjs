@@ -12,6 +12,10 @@ test("canonical, og:url and og:image use the deployed site", async () => {
     const url = html.match(attr)?.[1];
     assert.ok(url?.startsWith(SITE), `${attr} -> ${url}`);
   }
+  // Social networks do not render SVG previews, and the image must ship with the build.
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.match(image, /\.png$/);
+  assert.ok((await readdir(new URL("../dist/", import.meta.url))).includes(image.slice(SITE.length)));
 });
 
 test("sitemap and robots point at the deployed site", async () => {

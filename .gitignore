@@ -5,3 +5,4 @@ tmp/
 *.jpeg
 *.png
 !skills/**/assets/*.png
+!site/public/og-image.png
