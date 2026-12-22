@@ -14,10 +14,15 @@ on:
       - '.github/workflows/cli-ci.yml'
   workflow_dispatch:
 
+# Cancel only superseded PR checks. Each push and manual run stays independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   cli-contracts:
     name: Node ${{ matrix.node }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     strategy:
       fail-fast: false
       matrix:
