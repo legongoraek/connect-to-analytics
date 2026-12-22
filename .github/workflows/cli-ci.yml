@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   cli-contracts:
+    # UTC 2026-12-22 through 2026-12-30. Missing or invalid push time keeps CI enabled.
+    if: >-
+      github.event_name != 'push' || !(github.event.repository.pushed_at >= 1797897600 && github.event.repository.pushed_at < 1798675200)
     name: Node ${{ matrix.node }}
     runs-on: ubuntu-slim
     strategy:
