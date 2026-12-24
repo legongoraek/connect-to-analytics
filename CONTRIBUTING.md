@@ -102,6 +102,23 @@ When changing the skill:
 - prefer narrow queries over bulk retrieval when they answer the request;
 - distinguish observed measurements from diagnosis or maintenance advice.
 
+## Versions and releases
+
+Releases use [Semantic Versioning](https://semver.org/) with Git tags such as `v0.1.0`. The public contract is the CLI commands, options, and JSON output shape, plus the documented environment variables.
+
+- Patch: fixes and documentation.
+- Minor: new commands or options. Before `1.0.0`, a minor version may also contain breaking changes, and its notes must say so.
+- Major: breaking changes from `1.0.0` onward.
+
+To release from `main`:
+
+1. Move the entries in [CHANGELOG.md](CHANGELOG.md) under the new version and date.
+2. Run the offline CLI checks above, and `npm test` and `npm run build` in `site/`.
+3. Check that `README.md`, `SECURITY.md`, and this file are current.
+4. Create the tag and a GitHub Release with the changelog entry as its notes.
+
+Release notes must describe the project as an independent integration, not an official EI Analytic product.
+
 ## Pull requests
 
 A good pull request:

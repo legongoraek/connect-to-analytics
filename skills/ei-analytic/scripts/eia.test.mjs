@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   assertKnownOptions,
@@ -333,4 +334,15 @@ test("post non-JSON errors do not echo remote response bodies", async () => {
       return true;
     },
   );
+});
+
+test("API reference tables match the CLI commands", () => {
+  const doc = readFileSync(new URL("../references/api.md", import.meta.url), "utf8");
+  const documented = Object.fromEntries(
+    [...doc.matchAll(/^\| `([\w-]+)` \| `(Get\w+)` \|/gm)]
+      .filter(([, command]) => !command.startsWith("Get"))
+      .map(([, command, endpoint]) => [command, endpoint]),
+  );
+  const expected = Object.fromEntries(Object.entries(commandMap).map(([command, [endpoint]]) => [command, endpoint]));
+  assert.deepEqual(documented, { ...expected, fft: "GetFFT_Base64", thermo: "GetThermoData" });
 });

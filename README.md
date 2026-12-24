@@ -153,7 +153,7 @@ Public search/discovery assets include semantic metadata, JSON-LD, `robots.txt`,
 - The landing site contains no EI Analytic credentials and does not authenticate to the API.
 - Security reports should follow [SECURITY.md](SECURITY.md).
 
-The API documentation used by this project was last updated June 20, 2024. Deprecated endpoints are intentionally excluded in favor of `GetAllHistoryMeasures` and `GetFFT_Base64`.
+The API documentation used by this project was last updated June 20, 2024. Deprecated endpoints are intentionally excluded in favor of `GetAllHistoryMeasures` and `GetFFT_Base64`. See the [API coverage and compatibility tables](skills/ei-analytic/references/api.md) and the [changelog](CHANGELOG.md).
 
 ## Contributing
 
