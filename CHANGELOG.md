@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/). See [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) for the policy.
 
-## Unreleased (planned as 0.1.0)
+## 0.1.0 - 2026-12-24
 
 First version of this independent integration. It is not affiliated with or endorsed by EI Analytic.
 
